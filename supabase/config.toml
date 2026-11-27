@@ -21,7 +21,6 @@ jwt_expiry = 3600
 enable_refresh_token_rotation = true
 
 [auth.email]
-enable_signup = false
 enable_confirmations = false
 
 [functions.reveal-match]
