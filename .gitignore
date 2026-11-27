@@ -1,0 +1,38 @@
+# dependencies & builds
+node_modules/
+dist/
+dist-e2e/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# environment & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+service-account*.json
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/functions/.env
+
+# database dumps
+*.dump
+*.sql.gz
+dumps/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+graphify-out/

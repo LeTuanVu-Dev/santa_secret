@@ -1,0 +1,30 @@
+# Supabase CLI configuration. Used by `supabase link`, `supabase db push`,
+# `supabase functions deploy` and `supabase config push`.
+project_id = "santa_secret"
+
+[api]
+enabled = true
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "https://letuanvu-dev.github.io/santa_secret/"
+additional_redirect_urls = ["http://localhost:5173/santa_secret/"]
+# Participants never sign up. Admin accounts are created by the owner in the dashboard.
+enable_signup = false
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+
+[auth.email]
+enable_signup = false
+enable_confirmations = false
+
+[functions.reveal-match]
+enabled = true
+# Public endpoint: publishable keys are not JWTs, and the function authorizes itself.
+verify_jwt = false
