@@ -23,7 +23,8 @@ const FRIENDLY: [RegExp, string][] = [
   [/event_draw_already_run/, 'The draw has already run — participants and fixed pairs can no longer be added or removed.'],
   [/event_locked/, 'This event is locked. Profiles can no longer be edited.'],
   [/draw_invalid: (.*)/, 'Draw blocked: $1'],
-  [/events_single_active/, 'An active event already exists.'],
+  [/reset_not_confirmed/, 'Type RESET to confirm.'],
+  [/events_single_active/,'An active event already exists.'],
   [/events_budget_range/, 'Minimum budget must not exceed maximum budget.'],
   [/forbidden|permission denied|row-level security/, 'You are not authorized to do this.'],
   [/JWT expired|invalid JWT/i, 'Your session expired. Please sign in again.'],
@@ -135,6 +136,13 @@ export async function fetchDraw(eventId: string): Promise<DrawInfo | null> {
 
 export async function runDraw(eventId: string): Promise<RunDrawResult> {
   return check(await getSupabase().rpc('run_draw', { p_event_id: eventId })) as RunDrawResult;
+}
+
+export type ResetMode = 'draw' | 'participants' | 'everything';
+
+/** Server-side reset (admin only). `confirm` must be the literal 'RESET'. */
+export async function resetEvent(eventId: string, mode: ResetMode, confirm: string): Promise<void> {
+  check(await getSupabase().rpc('reset_event', { p_event_id: eventId, p_mode: mode, p_confirm: confirm }));
 }
 
 export async function lockEvent(eventId: string): Promise<void> {

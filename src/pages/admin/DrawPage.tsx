@@ -1,5 +1,6 @@
 import { CheckCircle2, Dices, Lock, ShieldCheck, XCircle } from 'lucide-react';
 import { useState } from 'react';
+import { ResetPanel } from '../../components/admin/ResetPanel';
 import { PageHeader, StatCard } from '../../components/admin/StatusBadge';
 import { Button, Card, Modal, Notice } from '../../components/common/ui';
 import * as api from '../../lib/adminApi';
@@ -91,7 +92,7 @@ export default function DrawPage() {
                 {draw?.random_pair_count ?? 0} random pairs
                 {draw?.completed_at && <> · {new Date(draw.completed_at).toLocaleString()}</>}
               </p>
-              <p className="mt-2 text-xs text-cream-200/70">The draw cannot be run again. Assignments are hidden from this dashboard by design.</p>
+              <p className="mt-2 text-xs text-cream-200/70">The draw cannot be run again unless you reset it in the Danger zone below. Assignments are hidden from this dashboard by design.</p>
             </div>
             {event.status === 'completed' && (
               <Button variant="ghost" onClick={() => setLockOpen(true)} icon={<Lock className="size-4" aria-hidden="true" />}>
@@ -123,6 +124,8 @@ export default function DrawPage() {
           </div>
         </Card>
       )}
+
+      <ResetPanel event={event} onDone={refresh} />
 
       <Modal
         open={confirmOpen}

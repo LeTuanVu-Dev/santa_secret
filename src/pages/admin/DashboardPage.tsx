@@ -51,7 +51,7 @@ export default function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Participants" value={preview.totalParticipants} hint={preview.totalEven ? 'Even — good to pair' : 'Odd — add or remove one'} />
         <StatCard label="Fixed pairs" value={preview.fixedPairCount} hint={`${preview.fixedParticipantCount} people pre-matched`} />
-        <StatCard label="Random pool" value={preview.randomPoolCount} hint={`${preview.expectedRandomPairs} random pairs expected`} />
+        <StatCard label="Random pool" value={preview.randomPoolCount} hint={`${preview.expectedRandomPairs} random pair${preview.expectedRandomPairs === 1 ? '' : 's'} expected`} />
         <StatCard label="Revealed" value={drawDone ? `${revealed}/${participants.length}` : '—'} hint={drawDone ? 'have opened their match' : 'available after the draw'} />
       </div>
 

@@ -29,6 +29,7 @@ the person they are gifting** (who is gifting them back).
 - CSV import with a downloadable UTF-8 template, preview, row-level errors, in-place fixing, and an all-or-nothing import
 - Fixed mutual pairs, with self-pairs and double membership prevented
 - Draw page with a validation preview, the odd-count block explained, a confirmation modal with an explicit checkbox, and completed/locked states
+- Danger zone: reset the draw, clear all participants, or delete the event (type `RESET` to confirm)
 - Event settings: name, description, date, budget range and currency
 - **Random assignments are never shown to the admin**
 
@@ -154,10 +155,20 @@ No password is stored in the code, the repo, or the bundle.
 
 After the draw, names, interests, wishlists and notes can still be corrected until the event is locked. Adding or removing people is blocked because it would break the pairing.
 
+**Made a mistake?** Admin → Draw → **Danger zone** offers three server-side resets. Each one needs you to type `RESET`:
+
+| Option | Deletes | Keeps |
+|---|---|---|
+| Reset draw | all match results and the “Revealed” status | participants, fixed pairs, event settings — fix the list and draw again |
+| Clear all participants | results, fixed pairs and participants | event name, date, budget |
+| Delete event | everything | nothing — create a new event from scratch |
+
+A reset also works on a locked event. It runs in one transaction under the same row lock as the draw (`public.reset_event`, admin only). Note that anyone who already revealed their match under the old draw will get a new match after you draw again.
+
 ## Testing
 
 ```powershell
-npm test            # 92 tests: draw logic, RLS/security, edge handler, UI components
+npm test            # 101 tests: draw logic, RLS/security, edge handler, UI components
 npm run test:e2e    # 20 browser tests (desktop + Pixel 7)
 ```
 

@@ -36,6 +36,7 @@ const api = vi.hoisted(() => ({
   fetchDraw: vi.fn(),
   runDraw: vi.fn(),
   lockEvent: vi.fn(),
+  resetEvent: vi.fn(),
 }));
 vi.mock('../../src/lib/adminApi', () => ({ ...api, ApiError: Error }));
 
@@ -255,6 +256,34 @@ describe('draw', () => {
     await act(async () => {});
     expect(api.runDraw).toHaveBeenCalledTimes(1);
     expect(screen.getByText(/The draw is complete/)).toBeInTheDocument();
+  });
+
+  it('resets the draw only after typing RESET', async () => {
+    setData(4, [], 'completed');
+    await renderAt('/admin/draw');
+    fireEvent.click(screen.getByRole('button', { name: 'Reset draw' }));
+    const dialog = screen.getByRole('dialog');
+    const confirm = within(dialog).getByRole('button', { name: 'Reset draw' });
+    expect(confirm).toBeDisabled();
+    fireEvent.change(within(dialog).getByLabelText(/to confirm/), { target: { value: 'reset' } });
+    expect(confirm).toBeDisabled();
+    fireEvent.change(within(dialog).getByLabelText(/to confirm/), { target: { value: 'RESET' } });
+    fireEvent.click(confirm);
+    await act(async () => {});
+    expect(api.resetEvent).toHaveBeenCalledWith('ev-1', 'draw', 'RESET');
+    expect(screen.getByText('Reset draw completed.')).toBeInTheDocument();
+  });
+
+  it('offers clearing participants and deleting the event', async () => {
+    await renderAt('/admin/draw');
+    expect(screen.getByRole('button', { name: 'Clear participants' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Delete event' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText(/to confirm/), { target: { value: 'RESET' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Delete event' }));
+    await act(async () => {});
+    expect(api.resetEvent).toHaveBeenCalledWith('ev-1', 'everything', 'RESET');
+    expect(screen.getByRole('heading', { name: 'Overview' })).toBeInTheDocument(); // navigated back
   });
 
   it('shows the completed state without any assignment data', async () => {
